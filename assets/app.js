@@ -25,15 +25,41 @@
     btn.addEventListener('click', function(){ copyText(btn.dataset.copy, 'Kopyalandı: ' + btn.dataset.copy); });
   });
 
-  /* Mobile drawer */
+  /* Hide fixed mobile bar while user types on virtual keyboard */
+  document.addEventListener('focusin', function(e){
+    var tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT'){
+      if (e.target.type !== 'range' && e.target.type !== 'checkbox' && e.target.type !== 'radio'){
+        document.body.classList.add('kbd-open');
+      }
+    }
+  });
+  document.addEventListener('focusout', function(){
+    setTimeout(function(){
+      var ae = document.activeElement, tag = ae && ae.tagName;
+      if (!tag || (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT')){
+        document.body.classList.remove('kbd-open');
+      }
+    }, 120);
+  });
+
+  /* Mobile drawer with iOS-safe scroll lock */
   var drawer = document.getElementById('drawer'), menuBtn = document.getElementById('menuBtn');
   var drawerClose = document.getElementById('drawerClose'), drawerBg = document.getElementById('drawerBg');
+  var savedY = 0;
   if (drawer && menuBtn){
     function setDrawer(open){
+      if (open){
+        savedY = scrollY;
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
+      }
       drawer.classList.toggle('open', open);
       drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      document.body.style.overflow = open ? 'hidden' : '';
       if (open && drawerClose) drawerClose.focus();
     }
     menuBtn.addEventListener('click', function(){ setDrawer(true); });
@@ -48,7 +74,7 @@
   if (!reduce && 'IntersectionObserver' in window){
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {rootMargin:'0px 0px -6% 0px'});
+    }, {rootMargin:'0px 0px -4% 0px'});
     els.forEach(function(el){
       if (el.getBoundingClientRect().top > innerHeight * .95) io.observe(el); else el.classList.add('in');
     });
@@ -67,7 +93,7 @@
     }
     if (mobBar){
       if (hero) mobBar.classList.toggle('show', hero.getBoundingClientRect().bottom < 120);
-      else mobBar.classList.toggle('show', scrollY > 240);
+      else mobBar.classList.toggle('show', scrollY > 200);
     }
     if (readProg){
       var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
@@ -253,9 +279,9 @@
         svg.appendChild(el('rect', {x:0, y:gy, width:wall - 18, height:650 - gy, fill:'#1c80b3', opacity:'.14'}));
         svg.appendChild(el('line', {x1:0, y1:gy, x2:wall - 18, y2:gy, stroke:'#1c80b3', 'stroke-width':'2.5', 'stroke-dasharray':'9 6'}));
         yassLabel = el('g', {});
-        yassLabel.appendChild(el('rect', {x:14, y:gy - 34, width:180, height:28, rx:7, fill:'rgba(255,255,255,.95)', stroke:'#9ecbe2', 'stroke-width':'1.2'}));
-        yassLabel.appendChild(el('polygon', {points:'25,' + (gy - 24) + ' 35,' + (gy - 24) + ' 30,' + (gy - 14), fill:'#1c80b3'}));
-        yassLabel.appendChild(el('text', {x:42, y:gy - 13, fill:'#0f5275'}, 'YASS −' + fmt(gwDepth) + ' m'));
+        yassLabel.appendChild(el('rect', {x:14, y:gy - 36, width:206, height:30, rx:7, fill:'rgba(255,255,255,.96)', stroke:'#9ecbe2', 'stroke-width':'1.2'}));
+        yassLabel.appendChild(el('polygon', {points:'26,' + (gy - 25) + ' 36,' + (gy - 25) + ' 31,' + (gy - 15), fill:'#1c80b3'}));
+        yassLabel.appendChild(el('text', {x:44, y:gy - 14, fill:'#0f5275'}, 'YASS −' + fmt(gwDepth) + ' m'));
       }
 
       var face = wall;
