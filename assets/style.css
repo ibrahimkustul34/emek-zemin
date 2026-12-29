@@ -53,7 +53,7 @@
   --r-lg:22px;
   --r-md:16px;
   --r-sm:10px;
-  --gut:clamp(16px,4vw,48px);
+  --gut:clamp(22px,5vw,48px);
   --ease:cubic-bezier(.22,.68,.2,1);
   color-scheme:light;
 }
@@ -111,10 +111,14 @@ html.js .reveal.in{opacity:1;transform:none;transition:opacity .52s var(--ease) 
 .nav.nav-light{background:rgba(255,255,255,.92);border-bottom-color:var(--stroke);color:var(--ink);box-shadow:0 4px 20px rgba(14,20,24,.05)}
 .nav.nav-static{position:sticky;background:rgba(246,246,243,.9);border-bottom-color:var(--stroke);color:var(--ink)}
 .nav.nav-static.nav-light{background:rgba(255,255,255,.95)}
-.nav-in{max-width:1240px;margin:0 auto;height:66px;display:flex;align-items:center;gap:16px}
-.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:700;letter-spacing:-.025em;font-size:1.05rem;white-space:nowrap;flex:none}
-.logo i{width:30px;height:30px;border-radius:8px;background:var(--brand);display:grid;place-items:center;flex:none}
-.logo i svg{width:17px;height:17px}
+.nav-in{max-width:1240px;margin:0 auto;height:70px;display:flex;align-items:center;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;white-space:nowrap;flex:none}
+.logo-mark{height:44px;width:auto;display:block;flex:none;object-fit:contain}
+.logo-txt{display:grid;line-height:1.08}
+.logo-txt strong{font-family:var(--f-display);font-weight:700;letter-spacing:-.022em;font-size:1.04rem}
+.logo-txt small{font-family:var(--f-mono);font-size:.61rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;opacity:.72;margin-top:2px}
+.foot .logo-mark{height:54px}
+.foot .logo-txt strong{font-size:1.12rem}
 .nav ul{list-style:none;margin:0 auto;padding:0;display:flex;align-items:center;gap:2px}
 .nav ul a{display:block;padding:.46em .78em;border-radius:999px;text-decoration:none;font-size:.87rem;font-weight:500;color:rgba(255,255,255,.8);white-space:nowrap;transition:background .18s,color .18s}
 .nav ul a.active{color:#fff;background:rgba(255,255,255,.16);font-weight:600}
@@ -501,72 +505,87 @@ details .ans{padding:0 28px 20px 2px;color:var(--ink-2);max-width:62ch;font-size
   .cta figure{border-left:0;border-top:1px solid var(--stroke-inv);min-height:240px}
 }
 
-/* Phones (320px to 640px) — Native Mobile Ergonomics */
+/* Phones (320px to 640px) — Generous Horizontal Breathing Room + Native Touch Ergonomics */
 @media (max-width:640px){
-  html{scroll-padding-top:68px}
-  .nav-in{height:58px;gap:10px}
+  :root{--gut:24px}
+  html{scroll-padding-top:70px}
+  .nav-in{height:62px;gap:10px}
+  .logo{gap:9px}
+  .logo-mark{height:38px}
+  .logo-txt strong{font-size:.98rem}
+  .logo-txt small{font-size:.56rem}
   .nav-actions{gap:8px}
-  .hero-flag{min-height:auto;padding:calc(78px + env(safe-area-inset-top,0px)) 0 28px}
+  .drawer-panel{padding:calc(18px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 24px}
+  .hero-flag{min-height:auto;padding:calc(84px + env(safe-area-inset-top,0px)) 0 32px}
   .hero-bg img{object-position:62% 38%}
-  .hero-coord{font-size:.66rem;padding:.4em .76em;border-radius:12px}
-  .hero-flag h1{font-size:clamp(2rem,8.4vw,2.6rem);max-width:none;margin:.3em 0 .36em}
-  .hero-flag .lead{font-size:.95rem;line-height:1.54}
-  .hero-acts{margin-top:20px;gap:8px}
-  .hero-acts .btn{flex:1 1 calc(50% - 4px);min-width:140px;padding:0 .95em;font-size:.89rem}
-  .hero-aside{padding:15px 16px}
-  .hero-aside p{font-size:.85rem}
-  .hero-dock{margin-top:22px;padding-top:16px;gap:14px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-coord{font-size:.66rem;padding:.42em .8em;border-radius:12px}
+  .hero-flag h1{font-size:clamp(1.95rem,8vw,2.55rem);max-width:none;margin:.32em 0 .38em}
+  .hero-flag .lead{font-size:.95rem;line-height:1.58}
+  .hero-acts{margin-top:22px;gap:10px}
+  .hero-acts .btn{flex:1 1 calc(50% - 5px);min-width:136px;padding:0 1em;font-size:.89rem}
+  .hero-aside{padding:20px 22px}
+  .hero-aside p{font-size:.86rem}
+  .hero-dock{margin-top:24px;padding-top:18px;gap:16px 14px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero-dock strong{font-size:.9rem}
-  .hero-dock small{font-size:.77rem;line-height:1.4}
+  .hero-dock small{font-size:.78rem;line-height:1.45}
 
   /* Compact 2x2 Finder Tabs: all 4 scenarios visible above answer without scrolling! */
   .finder{border-radius:var(--r-lg)}
   .finder-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .finder-tab{padding:13px 12px;min-height:54px}
+  .finder-tab{padding:15px 16px;min-height:56px}
   .finder-tab .t-num{font-size:.62rem}
   .finder-tab strong{font-size:.84rem}
-  .finder-body{padding:18px 16px}
-  .finder-right{padding:15px}
+  .finder-body{padding:24px 22px}
+  .finder-right{padding:18px 20px}
   .finder-right dl{grid-template-columns:1fr;gap:4px}
   .finder-right dt{font-size:.78rem;margin-top:6px}
   .finder-right dt:first-child{margin-top:0}
   .finder-right .f-acts .btn{flex:1 1 auto}
 
   /* Bento & Spec Cards */
-  .svc{min-height:320px;padding:20px;border-radius:var(--r-md)}
-  .svc:first-child{min-height:356px}
-  .svc .go{top:14px;right:14px;width:36px;height:36px}
+  .svc{min-height:330px;padding:24px 22px;border-radius:var(--r-md)}
+  .svc:first-child{min-height:366px}
+  .svc .go{top:16px;right:16px;width:36px;height:36px}
   .spec-grid{grid-template-columns:1fr}
-  .spec-cell{padding:18px}
+  .spec-cell{padding:22px}
+  .fleet-item{padding:24px 22px}
+  .zone{padding:24px 22px}
 
   /* Swipeable Native Preset Strip + Compact 3-Column Soil Picker */
   .presets{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);padding-bottom:4px}
   .presets::-webkit-scrollbar{display:none}
-  .tool{border-radius:var(--r-lg);padding:16px}
-  .seg label{font-size:.79rem;padding:.5em .22em}
-  .res{padding:16px}
+  .tool{border-radius:var(--r-lg);padding:22px 20px}
+  .seg label{font-size:.78rem;padding:.5em .22em}
+  .res{padding:20px}
   .res-acts .btn{flex:1 1 auto;min-height:44px}
   .draw svg text{font-size:21px}
 
   /* Process, Zones, Blog, FAQ, CTA */
-  .proc-list li{grid-template-columns:38px minmax(0,1fr);gap:12px;padding:15px}
+  .proc-list li{grid-template-columns:38px minmax(0,1fr);gap:14px;padding:18px 20px}
   .proc-list li b{width:38px;height:38px;font-size:.86rem}
   .blog-grid,.brief-grid,.foot .grid{grid-template-columns:1fr}
-  .brief{padding:16px}
+  .post-body{padding:22px}
+  .post-card.featured .post-body{padding:24px 22px}
+  .brief{padding:20px}
   .brief-acts .btn{flex:1 1 auto}
   .cta{border-radius:var(--r-lg)}
+  .cta .txt{padding:28px 22px}
   .cta figure{min-height:210px}
   .article-cover{aspect-ratio:16/10;border-radius:var(--r-md)}
-  .prose{font-size:.98rem;line-height:1.68}
-  .prose th,.prose td{padding:10px 11px;font-size:.83rem}
+  .prose{font-size:.98rem;line-height:1.7}
+  .callout{padding:20px 22px}
+  .formula{padding:18px 20px}
+  .aside-card{padding:22px}
+  .prose th,.prose td{padding:10px 12px;font-size:.83rem}
   .tbl-wrap{position:relative}
-  .tbl-wrap::after{content:"← Tabloyu yana kaydırabilirsiniz →";display:block;text-align:center;font-size:.72rem;font-family:var(--f-mono);color:var(--ink-3);padding:7px;background:var(--canvas);border-top:1px solid var(--stroke)}
-  details .ans{padding:0 4px 18px 2px}
+  .tbl-wrap::after{content:"← Tabloyu yana kaydırabilirsiniz →";display:block;text-align:center;font-size:.72rem;font-family:var(--f-mono);color:var(--ink-3);padding:8px;background:var(--canvas);border-top:1px solid var(--stroke)}
+  summary{padding:20px 6px}
+  details .ans{padding:0 8px 20px 6px}
   .foot .bottom{padding-right:0}
 
   /* Native Mobile Sticky Action Bar (auto-hides while virtual keyboard is open) */
   .wa{display:none}
-  .mob-bar{position:fixed;z-index:55;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1.25fr;gap:8px;padding:6px;background:rgba(12,17,21,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.34);transform:translateY(130%);opacity:0;pointer-events:none;transition:transform .26s var(--ease),opacity .26s}
+  .mob-bar{position:fixed;z-index:55;left:max(18px,env(safe-area-inset-left,0px));right:max(18px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr 1.25fr;gap:8px;padding:6px;background:rgba(12,17,21,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.34);transform:translateY(130%);opacity:0;pointer-events:none;transition:transform .26s var(--ease),opacity .26s}
   .mob-bar.show{transform:none;opacity:1;pointer-events:auto}
   body.kbd-open .mob-bar{transform:translateY(130%);opacity:0;pointer-events:none}
   .mob-bar a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:999px;text-decoration:none;font-size:.92rem;font-weight:600}
@@ -577,11 +596,12 @@ details .ans{padding:0 28px 20px 2px;color:var(--ink-2);max-width:62ch;font-size
   .toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 }
 
-/* Ultra-narrow phones (320px–370px: iPhone SE 1, Galaxy Fold cover, budget Android) */
+/* Ultra-narrow phones (320px–380px) */
 @media (max-width:380px){
-  :root{--gut:14px}
-  .logo{font-size:.96rem;gap:8px}
-  .logo i{width:28px;height:28px}
+  :root{--gut:20px}
+  .logo-mark{height:34px}
+  .logo-txt strong{font-size:.92rem}
+  .logo-txt small{display:none}
   .nav .btn{min-height:38px;padding:0 .82em;font-size:.8rem}
   .menu-btn{width:40px;height:40px}
   .hero-dock{grid-template-columns:1fr}

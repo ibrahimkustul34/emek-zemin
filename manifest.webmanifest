@@ -1,17 +1,17 @@
 {
-  "name": "Emek Zemin — İksa, Fore Kazık, Ankraj ve Shotcrete",
+  "name": "Emek Zemin Geoteknik Mühendisliği",
   "short_name": "Emek Zemin",
   "description": "İstanbul Kartal merkezli derin kazı, iksa, fore kazık, ankraj, rok delgi ve püskürtme beton (shotcrete) çözümleri.",
   "lang": "tr",
   "start_url": "./",
   "display": "browser",
-  "background_color": "#f6f4f0",
-  "theme_color": "#58afdb",
+  "background_color": "#0c1115",
+  "theme_color": "#0c1115",
   "icons": [
     {
-      "src": "favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "img/logo-icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
     }
   ]
 }
