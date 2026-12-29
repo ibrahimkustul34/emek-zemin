@@ -244,14 +244,6 @@ html.js .reveal.in{opacity:1;transform:none;transition:opacity .52s var(--ease) 
   .svc:hover .go{transform:rotate(-45deg);background:var(--brand)}
 }
 
-/* Swiss Hairline Spec Matrix */
-.spec-grid{margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--stroke);border-radius:var(--r-md);overflow:hidden;background:var(--stroke);gap:1px}
-.spec-cell{background:var(--canvas);padding:22px;display:flex;flex-direction:column;gap:8px;transition:background .2s}
-.spec-cell .tag{font-family:var(--f-mono);font-size:.71rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}
-.spec-cell h3{font-size:1.04rem;letter-spacing:-.015em;line-height:1.25}
-.spec-cell p{font-size:var(--s-sm);color:var(--ink-2);line-height:1.52}
-@media (hover:hover){.spec-cell:hover{background:var(--surface)}}
-
 /* Fleet Inventory */
 .fleet-wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,2fr);gap:24px 48px;align-items:start}
 .fleet-intro h2{font-size:clamp(1.6rem,1.2rem + 1.5vw,2.35rem);margin-top:.32em;letter-spacing:-.03em}
@@ -481,7 +473,7 @@ details .ans{padding:0 28px 20px 2px;color:var(--ink-2);max-width:62ch;font-size
   .nav ul,.nav-tel{display:none}
   .menu-btn{display:grid}
   .nav-actions{margin-left:auto}
-  .hero-dock,.spec-grid,.finder-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-dock,.finder-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .finder-tab{border-bottom:1px solid var(--stroke)}
   .finder-tab:nth-child(2n){border-right:0}
   .fleet-wrap{grid-template-columns:1fr}
@@ -546,8 +538,6 @@ details .ans{padding:0 28px 20px 2px;color:var(--ink-2);max-width:62ch;font-size
   .svc{min-height:330px;padding:24px 22px;border-radius:var(--r-md)}
   .svc:first-child{min-height:366px}
   .svc .go{top:16px;right:16px;width:36px;height:36px}
-  .spec-grid{grid-template-columns:1fr}
-  .spec-cell{padding:22px}
   .fleet-item{padding:24px 22px}
   .zone{padding:24px 22px}
 
