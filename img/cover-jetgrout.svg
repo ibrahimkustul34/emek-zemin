@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#72c7ee" stroke-opacity=".08" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="col" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58afdb" stop-opacity=".12"/>
+      <stop offset="50%" stop-color="#72c7ee" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#58afdb" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e4c77b"/>
+      <stop offset="100%" stop-color="#b48a3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="#0c1115"/>
+  <rect width="1200" height="675" fill="url(#g)"/>
+  <!-- Soil strata lines -->
+  <line x1="0" y1="158" x2="1200" y2="158" stroke="#e4c77b" stroke-opacity=".5" stroke-width="2"/>
+  <rect x="0" y="158" width="1200" height="162" fill="#58afdb" fill-opacity=".04"/>
+  <line x1="0" y1="320" x2="1200" y2="320" stroke="#72c7ee" stroke-opacity=".22" stroke-dasharray="8 8" stroke-width="1.4"/>
+  <rect x="0" y="320" width="1200" height="355" fill="#58afdb" fill-opacity=".07"/>
+
+  <!-- Neighboring finished overlapping Jet Grout columns -->
+  <rect x="268" y="176" width="144" height="416" rx="12" fill="#72c7ee" fill-opacity=".07" stroke="#72c7ee" stroke-opacity=".28" stroke-dasharray="6 6" stroke-width="1.5"/>
+  <rect x="788" y="176" width="144" height="416" rx="12" fill="#72c7ee" fill-opacity=".07" stroke="#72c7ee" stroke-opacity=".28" stroke-dasharray="6 6" stroke-width="1.5"/>
+
+  <!-- Active central Jet Grout soilcrete column -->
+  <rect x="506" y="176" width="188" height="416" rx="14" fill="url(#col)" stroke="#72c7ee" stroke-width="2.2"/>
+  <!-- High-pressure jet spray cones at nozzle elevation -->
+  <polygon points="592,430 508,402 508,458" fill="#e4c77b" fill-opacity=".35"/>
+  <polygon points="608,430 692,402 692,458" fill="#e4c77b" fill-opacity=".35"/>
+  <line x1="592" y1="430" x2="512" y2="414" stroke="#e4c77b" stroke-width="2.2"/>
+  <line x1="592" y1="430" x2="512" y2="430" stroke="#e4c77b" stroke-width="2.5"/>
+  <line x1="592" y1="430" x2="512" y2="446" stroke="#e4c77b" stroke-width="2.2"/>
+  <line x1="608" y1="430" x2="688" y2="414" stroke="#e4c77b" stroke-width="2.2"/>
+  <line x1="608" y1="430" x2="688" y2="430" stroke="#e4c77b" stroke-width="2.5"/>
+  <line x1="608" y1="430" x2="688" y2="446" stroke="#e4c77b" stroke-width="2.2"/>
+
+  <!-- Drill rod / monitor -->
+  <rect x="593" y="64" width="14" height="422" rx="4" fill="url(#gold)"/>
+  <circle cx="600" cy="430" r="9" fill="#0c1115" stroke="#e4c77b" stroke-width="2.5"/>
+  <!-- Rotary head -->
+  <rect x="564" y="92" width="72" height="36" rx="7" fill="#141c22" stroke="#e4c77b" stroke-width="2"/>
+  <!-- Rotation + lift indicator arrows -->
+  <path d="M558 76 C576 62, 624 62, 642 76" stroke="#72c7ee" stroke-width="2" stroke-linecap="round"/>
+  <path d="M636 68 L644 77 L633 78" stroke="#72c7ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M668 134 V82 M661 90 L668 81 L675 90" stroke="#72c7ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Diameter dimension line -->
+  <line x1="506" y1="618" x2="694" y2="618" stroke="#e4c77b" stroke-width="1.6"/>
+  <line x1="506" y1="608" x2="506" y2="628" stroke="#e4c77b" stroke-width="1.6"/>
+  <line x1="694" y1="608" x2="694" y2="628" stroke="#e4c77b" stroke-width="1.6"/>
+
+  <!-- Crisp technical blueprint labels -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="600">
+    <rect x="44" y="42" width="210" height="32" rx="16" fill="#141c22" stroke="#72c7ee" stroke-opacity=".4"/>
+    <text x="64" y="63" fill="#72c7ee" font-size="14" letter-spacing="1.2">TS EN 12716 · JET GROUT</text>
+    <text x="960" y="63" fill="#9fb0b9" font-size="14" letter-spacing="1">300–600 BAR · JET 1 / 2 / 3</text>
+    <text x="46" y="146" fill="#e4c77b" font-size="13" letter-spacing=".8">ZEMİN KOTU ±0,00</text>
+    <text x="46" y="308" fill="#72c7ee" fill-opacity=".8" font-size="13" letter-spacing=".8">YASS · SIVILAŞMA RİSKLİ TABAKA</text>
+    <text x="720" y="426" fill="#e4c77b" font-size="14">YÜKSEK BASINÇLI NOZUL</text>
+    <text x="720" y="448" fill="#9fb0b9" font-size="13">HİDRODİNAMİK KESME VE KARIŞIM</text>
+    <text x="600" y="646" text-anchor="middle" fill="#e4c77b" font-size="14" letter-spacing="1">SOİLCRETE KOLON · Ø60–Ø200 CM</text>
+  </g>
+</svg>

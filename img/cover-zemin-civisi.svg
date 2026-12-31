@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <pattern id="g3" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#72c7ee" stroke-opacity=".08" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="gold3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e4c77b"/>
+      <stop offset="100%" stop-color="#b48a3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="#0c1115"/>
+  <rect width="1200" height="675" fill="url(#g3)"/>
+
+  <!-- Retained slope & excavation cutout -->
+  <polygon points="0,150 640,150 740,560 0,560" fill="#58afdb" fill-opacity=".06"/>
+  <polygon points="0,560 1200,560 1200,675 0,675" fill="#58afdb" fill-opacity=".09"/>
+  <line x1="0" y1="150" x2="640" y2="150" stroke="#e4c77b" stroke-opacity=".55" stroke-width="2"/>
+  <line x1="740" y1="560" x2="1200" y2="560" stroke="#e4c77b" stroke-opacity=".55" stroke-width="2"/>
+
+  <!-- Potential slip arc dashed curve -->
+  <path d="M350,150 Q420,410 740,560" stroke="#e4c77b" stroke-opacity=".45" stroke-width="2" stroke-dasharray="10 8"/>
+
+  <!-- Shotcrete + mesh facing along inclined slope -->
+  <polygon points="622,150 646,150 748,560 724,560" fill="#72c7ee" fill-opacity=".28" stroke="#72c7ee" stroke-width="2.2"/>
+
+  <!-- 5 rows of passive Soil Nails (15 deg incline) crossing slip arc -->
+  <g stroke-linecap="round">
+    <!-- Row 1 -->
+    <line x1="654" y1="210" x2="290" y2="305" stroke="#58afdb" stroke-opacity=".35" stroke-width="14"/>
+    <line x1="654" y1="210" x2="290" y2="305" stroke="url(#gold3)" stroke-width="4"/>
+    <rect x="646" y="198" width="16" height="24" rx="3" fill="#e4c77b"/>
+    <!-- Row 2 -->
+    <line x1="673" y1="290" x2="309" y2="385" stroke="#58afdb" stroke-opacity=".35" stroke-width="14"/>
+    <line x1="673" y1="290" x2="309" y2="385" stroke="url(#gold3)" stroke-width="4"/>
+    <rect x="665" y="278" width="16" height="24" rx="3" fill="#e4c77b"/>
+    <!-- Row 3 -->
+    <line x1="693" y1="370" x2="329" y2="465" stroke="#58afdb" stroke-opacity=".35" stroke-width="14"/>
+    <line x1="693" y1="370" x2="329" y2="465" stroke="url(#gold3)" stroke-width="4"/>
+    <rect x="685" y="358" width="16" height="24" rx="3" fill="#e4c77b"/>
+    <!-- Row 4 -->
+    <line x1="713" y1="450" x2="349" y2="545" stroke="#58afdb" stroke-opacity=".35" stroke-width="14"/>
+    <line x1="713" y1="450" x2="349" y2="545" stroke="url(#gold3)" stroke-width="4"/>
+    <rect x="705" y="438" width="16" height="24" rx="3" fill="#e4c77b"/>
+  </g>
+
+  <!-- Step excavation guides -->
+  <g stroke="#72c7ee" stroke-opacity=".3" stroke-dasharray="5 6" stroke-width="1.4">
+    <line x1="658" y1="250" x2="960" y2="250"/>
+    <line x1="678" y1="330" x2="960" y2="330"/>
+    <line x1="698" y1="410" x2="960" y2="410"/>
+    <line x1="718" y1="490" x2="960" y2="490"/>
+  </g>
+
+  <!-- Labels -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="600">
+    <rect x="44" y="42" width="276" height="32" rx="16" fill="#141c22" stroke="#72c7ee" stroke-opacity=".4"/>
+    <text x="64" y="63" fill="#72c7ee" font-size="14" letter-spacing="1.2">TS EN 14490 · ZEMİN ÇİVİSİ</text>
+    <text x="880" y="63" fill="#9fb0b9" font-size="14" letter-spacing="1">SOIL NAILING · PULL-OUT TEST</text>
+    <text x="48" y="138" fill="#e4c77b" font-size="13">ŞEV ÜST KOTU ±0,00</text>
+    <text x="160" y="218" fill="#9fb0b9" font-size="13">KAYMA DAİRESİ ÖTESİ TAM BOY ENJEKSİYON</text>
+    <text x="780" y="236" fill="#72c7ee" font-size="13">1. KADEME (1,2–2,0 M)</text>
+    <text x="780" y="316" fill="#72c7ee" font-size="13">2. KADEME · ÇELİK HASIR + SHOTCRETE</text>
+    <text x="780" y="396" fill="#72c7ee" font-size="13">3. KADEME · BARBAKAN DRENAJ</text>
+    <text x="780" y="476" fill="#e4c77b" font-size="13">10°–20° EĞİMLİ PASİF NERVÜRLÜ DONATI</text>
+    <text x="860" y="546" fill="#e4c77b" font-size="14">KAZI TABANI</text>
+  </g>
+</svg>

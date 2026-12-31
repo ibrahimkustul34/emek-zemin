@@ -333,7 +333,7 @@
       });
       if (wet){
         waterNote.classList.add('show');
-        waterNote.textContent = 'Yüksek yeraltı suyu notu: Geçici çelik muhafaza borusu, drenaj ve barbakan detayları ile gerekirse kesişen kazık değerlendirilir.';
+        waterNote.textContent = 'Yüksek yeraltı suyu notu: Geçici çelik muhafaza borusu, drenaj ve barbakan detayları ile gerekirse kesişen kazık veya jet grout geçirimsizlik perdesi değerlendirilir.';
       } else {
         waterNote.classList.remove('show');
       }
